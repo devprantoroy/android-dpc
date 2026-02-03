@@ -1,6 +1,6 @@
 # EMM Device Policy Controller (DPC)
 
-A professional Android Enterprise Mobility Management (EMM) application that acts as a **Device Policy Controller (DPC)**. Built with Kotlin, Jetpack Compose, Hilt, and Coroutines.
+A professional Android Enterprise Mobility Management (EMM) application that acts as a **Device Policy Controller (DPC)**. Built with **Java**, View-based UI (Material Components), Hilt, and LiveData.
 
 ## Features
 
@@ -10,7 +10,7 @@ A professional Android Enterprise Mobility Management (EMM) application that act
   - `DISALLOW_MOUNT_PHYSICAL_MEDIA` – block mounting physical/USB storage
   - **Factory Reset Protection (FRP)** – `setFactoryResetProtectionPolicy` (API 30+) to lock device to accounts after untrusted factory reset
 - **FCM**: Firebase Cloud Messaging data payloads trigger policy actions (e.g. `{"action": "lock_factory_reset"}`).
-- **Dashboard**: Jetpack Compose UI showing Device Owner status and active restrictions.
+- **Dashboard**: View-based UI (Material Toolbar, Cards) showing Device Owner status and active restrictions.
 
 ## Requirements
 
@@ -93,23 +93,23 @@ With accounts for FRP:
 ## Architecture
 
 - **Hilt** for dependency injection (`DevicePolicyManager`, `ComponentName`, `DevicePolicyController`).
-- **ViewModel** + **StateFlow** for the dashboard UI state.
-- **Coroutines** in the ViewModel and in the FCM service for handling incoming messages.
-- **Jetpack Compose** for the status dashboard (Device Owner yes/no, active restrictions list).
+- **ViewModel** + **LiveData** for the dashboard UI state.
+- **ViewBinding** and XML layouts for the status dashboard (Device Owner yes/no, active restrictions list).
 
 ## Project structure
 
 ```
 app/src/main/java/com/emm/dpc/
-├── EmmApplication.kt
-├── di/AppModule.kt
-├── receiver/EmmDeviceAdminReceiver.kt
-├── policy/DevicePolicyController.kt
-├── fcm/EmmFirebaseMessagingService.kt
+├── EmmApplication.java
+├── di/AppModule.java
+├── receiver/EmmDeviceAdminReceiver.java
+├── policy/DevicePolicyController.java
+├── policy/PolicyRestriction.java
+├── fcm/EmmFirebaseMessagingService.java
 └── ui/
-    ├── MainActivity.kt
-    ├── EmDashboardScreen.kt
-    └── EmDashboardViewModel.kt
+    ├── MainActivity.java
+    ├── EmDashboardViewModel.java
+    └── DashboardState.java
 ```
 
 ## License
